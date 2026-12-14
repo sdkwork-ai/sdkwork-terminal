@@ -23,7 +23,7 @@ export class DeviceTerminalDeviceTerminalSessionsReplayApi {
       { name: 'cursor', value: params?.cursor, style: 'form', explode: true, allowReserved: false },
       { name: 'page_size', value: params?.pageSize, style: 'form', explode: true, allowReserved: false },
     ]);
-    return this.client.request<ProjectTerminalSessionReplaySnapshot>(appendQueryString(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/replay`), query), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'GET' as any, sdkworkUnwrapKind: 'item' });
+    return this.client.request<ProjectTerminalSessionReplaySnapshot>(appendQueryString(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/replay`), query), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'GET' as any, sdkworkUnwrapKind: 'item' });
   }
 }
 
@@ -39,63 +39,57 @@ export class DeviceTerminalDeviceTerminalSessionsApi {
 
 /** List active runtime sessions */
   async list(requestOptions?: ApiRequestOptions): Promise<ProjectTerminalSessionIndexSnapshot> {
-    return this.client.request<ProjectTerminalSessionIndexSnapshot>(appApiPath(`/device/terminal/sessions`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'GET' as any, sdkworkUnwrapKind: 'item' });
+    return this.client.request<ProjectTerminalSessionIndexSnapshot>(appApiPath(`/device/terminal/sessions`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'GET' as any, sdkworkUnwrapKind: 'item' });
   }
 
 /** Create an interactive project terminal session */
   async create(body: CreateProjectTerminalSessionRequest, requestOptions?: ApiRequestOptions): Promise<ProjectTerminalSessionCreatePayload> {
-    return this.client.request<ProjectTerminalSessionCreatePayload>(appApiPath(`/device/terminal/sessions`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
+    return this.client.request<ProjectTerminalSessionCreatePayload>(appApiPath(`/device/terminal/sessions`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
   }
 
 /** Write UTF-8 terminal input to a session */
   async input(sessionId: string, body: RuntimeInputBody, requestOptions?: ApiRequestOptions): Promise<RuntimeNodeSessionInputSnapshot> {
-    return this.client.request<RuntimeNodeSessionInputSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/input`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
+    return this.client.request<RuntimeNodeSessionInputSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/input`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
   }
 
 /** Write raw terminal input bytes to a session */
   async inputBytes(sessionId: string, body: RuntimeInputBytesBody, requestOptions?: ApiRequestOptions): Promise<RuntimeNodeSessionInputSnapshot> {
-    return this.client.request<RuntimeNodeSessionInputSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/input_bytes`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
+    return this.client.request<RuntimeNodeSessionInputSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/input_bytes`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
   }
 
 /** Resize terminal viewport for a session */
   async resize(sessionId: string, body: RuntimeResizeBody, requestOptions?: ApiRequestOptions): Promise<RuntimeNodeSessionResizeSnapshot> {
-    return this.client.request<RuntimeNodeSessionResizeSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/resize`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
+    return this.client.request<RuntimeNodeSessionResizeSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/resize`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'POST' as any, body, contentType: 'application/json', sdkworkUnwrapKind: 'item' });
   }
 
 /** Terminate a runtime session */
   async terminate(sessionId: string, requestOptions?: ApiRequestOptions): Promise<RuntimeNodeSessionTerminateSnapshot> {
-    return this.client.request<RuntimeNodeSessionTerminateSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/terminate`), { signal: requestOptions?.signal, timeout: requestOptions?.timeout, method: 'POST' as any, sdkworkUnwrapKind: 'item' });
+    return this.client.request<RuntimeNodeSessionTerminateSnapshot>(appApiPath(`/device/terminal/sessions/${serializePathParameter(sessionId, { name: 'sessionId', style: 'simple', explode: false })}/terminate`), { ...(requestOptions?.signal !== undefined ? { signal: requestOptions.signal } : {}), ...(requestOptions?.timeout !== undefined ? { timeout: requestOptions.timeout } : {}), method: 'POST' as any, sdkworkUnwrapKind: 'item' });
   }
 }
 
 export class DeviceTerminalDeviceTerminalApi {
-  private client: HttpClient;
   public readonly sessions: DeviceTerminalDeviceTerminalSessionsApi;
 
   constructor(client: HttpClient) {
-    this.client = client;
     this.sessions = new DeviceTerminalDeviceTerminalSessionsApi(client);
   }
 
 }
 
 export class DeviceTerminalDeviceApi {
-  private client: HttpClient;
   public readonly terminal: DeviceTerminalDeviceTerminalApi;
 
   constructor(client: HttpClient) {
-    this.client = client;
     this.terminal = new DeviceTerminalDeviceTerminalApi(client);
   }
 
 }
 
 export class DeviceTerminalApi {
-  private client: HttpClient;
   public readonly device: DeviceTerminalDeviceApi;
 
   constructor(client: HttpClient) {
-    this.client = client;
     this.device = new DeviceTerminalDeviceApi(client);
   }
 

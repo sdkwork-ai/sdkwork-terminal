@@ -84,5 +84,9 @@
       "import": "./src/index.ts",
       "default": "./src/index.ts"
     }
+  },
+  "devDependencies": {
+    "rollup": "^4.71.0",
+    "yaml": "^2.9.1"
   }
 }

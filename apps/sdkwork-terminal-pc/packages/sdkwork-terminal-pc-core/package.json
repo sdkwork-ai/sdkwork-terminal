@@ -41,12 +41,14 @@
     "@sdkwork/iam-app-sdk": "workspace:*",
     "@sdkwork/iam-contracts": "workspace:*",
     "@sdkwork/sdk-common": "workspace:*",
-    "@sdkwork/terminal-app-sdk": "workspace:*",
-    "react": "^18.3.1"
+    "@sdkwork/terminal-app-sdk": "workspace:*"
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "private": true
+  "private": true,
+  "peerDependencies": {
+    "react": ">=18.0.0 <20.0.0"
+  }
 }

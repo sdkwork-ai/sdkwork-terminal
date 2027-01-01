@@ -14,8 +14,8 @@
     "appType": "APP_FLUTTER",
     "versionSource": "pubspec.yaml",
     "identifiers": {
-      "packageName": "com.sdkwork.terminal",
-      "bundleId": "com.sdkwork.terminal",
+      "packageName": "com.sdkwork.terminal.mobile",
+      "bundleId": "com.sdkwork.terminal.mobile",
       "desktopAppId": null,
       "containerImage": null
     }
